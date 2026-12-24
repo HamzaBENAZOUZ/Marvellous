@@ -208,7 +208,7 @@ public class EnglishHeroesPlugin extends Plugin {
     @PluginMethod
     public void installUpdate(PluginCall call) {
         final String url = call.getString("url");
-        if (url == null || !url.startsWith("https://github.com/HamzaBENAZOUZ/English4Kids/releases/")) { call.reject("bad url"); return; }
+        if (url == null || !url.startsWith("https://github.com/HamzaBENAZOUZ/Marvellous/releases/")) { call.reject("bad url"); return; }
         new Thread(() -> {
             try {
                 File dir = new File(getContext().getCacheDir(), "update"); dir.mkdirs();

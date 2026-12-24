@@ -12,7 +12,7 @@ import * as FX from "./fx.js";
 
 const $app = document.getElementById("app");
 // Version de l'app web : à changer en même temps que version.json à chaque mise en ligne.
-const WEB_VERSION = "2026.12.24-3";
+const WEB_VERSION = "2026.12.24-4";
 const APK_RELEASE_API = "https://api.github.com/repos/HamzaBENAZOUZ/Marvellous/releases/tags/native-latest";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dayOf = n => DAYS[n - 1];
@@ -983,7 +983,12 @@ async function nativeUpdate(box, quiet) {
     btn.disabled = true;
     const h = await EF.addListener("updateProgress", p => { st.textContent = p.percent >= 0 ? `Downloading… ${p.percent}%` : "Downloading…"; });
     try { await EF.installUpdate({ url }); st.textContent = "Tap INSTALL / UPDATE on the Android screen."; }
-    catch (e) { st.textContent = "Download failed: " + (e.message || e); btn.disabled = false; }
+    catch (e) {
+      // Secours : l'APK se télécharge aussi depuis le navigateur du téléphone.
+      st.innerHTML = `Download failed: ${esc(e.message || e)}<br><button class="btn" id="upd-browser">🌐 DOWNLOAD IN THE BROWSER</button><div class="fr help">Télécharge le fichier dans le navigateur, puis ouvre-le pour l'installer par-dessus l'app.</div>`;
+      document.getElementById("upd-browser").onclick = () => EF.openUrl({ url }).catch(() => {});
+      btn.disabled = false;
+    }
     h.remove();
   };
 }
