@@ -1,6 +1,6 @@
 // Contenu d'English Heroes : 8 jours, niveau A1-A2, pour un enfant francophone d'environ 11 ans.
 // Univers original : Port Lumen, une ville au bord de la mer, protégée par la Comet Crew
-// (8 héros, voir CREW, et la tortue Pebble) contre la bande du professeur Muddle.
+// (8 héros, voir CREW) contre la bande du professeur Muddle.
 // {F1}..{F9} = prénoms des amis, lus dans la base et insérés au démarrage.
 export const DAYS = [
   {
@@ -26,13 +26,13 @@ export const DAYS = [
     expressions: [["Nice to meet you!", "Ravi de te rencontrer !"], ["What's up?", "Quoi de neuf ?"], ["Count me in!", "Je suis partant !"], ["No way!", "C'est pas vrai !"], ["You're kidding!", "Tu plaisantes !"]],
     listening: {
       title: "Welcome to the Comet Crew",
-      text: "Welcome to the lighthouse! I'm Captain Courage. I can make light with my old lamp. Let me introduce my team, the Comet Crew. The boy with orange hair and round glasses is IRoy. He can repair anything, but his room is always messy. The girl with the purple hood is Inky. She can turn into ink and slide under doors! The boy with the big headphones is Thoto. His voice can move a truck! The thin man with the flying bicycle is Hawk. He is a bit shy, but his eyes see everything. The big one is Rocko. He is made of stone, and he is very gentle. Mischief Man has spring shoes, and he jokes all day. Mystic Man tells stories, and his words become real. And this is Pebble, our tortoise. She is slow, but she is very smart.",
+      text: "Welcome to the lighthouse! I'm Captain Courage. I can make light with my old lamp. Let me introduce my team, the Comet Crew. The boy with orange hair and round glasses is IRoy. He can repair anything, but his room is always messy. The girl with the purple hood is Inky. She can turn into ink and slide under doors! The boy with the big headphones is Thoto. His voice can move a truck! The thin man with the flying bicycle is Hawk. He is a bit shy, but his eyes see everything. The big one is Rocko. He is made of stone, and he is very gentle. Mischief Man has spring shoes, and he jokes all day. Mystic Man tells stories, and his words become real. And you are our new rookie. You are a bit nervous, but you are very brave.",
       questions: [
         { q: "Where does the Comet Crew live?", options: ["In a castle", "In a lighthouse", "In a submarine"], answer: 1 },
         { q: "What can IRoy do?", options: ["Repair anything", "Fly", "Make light"], answer: 0 },
         { q: "Who has got big headphones?", options: ["Inky", "Hawk", "Thoto"], answer: 2 },
         { q: "What is Hawk like?", options: ["Noisy", "A bit shy", "Lazy"], answer: 1 },
-        { q: "What kind of animal is Pebble?", options: ["A tortoise", "A parrot", "A hamster"], answer: 0 }
+        { q: "What does Mystic Man do?", options: ["He tells stories", "He drives a truck", "He repairs shoes"], answer: 0 }
       ]
     },
     reading: {
@@ -135,12 +135,12 @@ export const DAYS = [
     },
     reading: {
       title: "The rules of the base",
-      text: "Dear rookie, please read these rules before you go to bed. Rule 1: turn off the lights when you leave a room. Rule 2: wash your cup and put it back in the cupboard. Rule 3: never touch the red button in the workshop. Last time, the sofa flew through the window! Rule 4: feed Pebble twice a day. She loves lettuce, but she hates onions. Rule 5: knock before you enter a bedroom. Rule 6: if the floor is sticky, don't walk on it. It is probably Baron Goo. Rule 7: if you see a black puddle, say hello. It is probably Inky. Sleep well! Captain Courage",
+      text: "Dear rookie, please read these rules before you go to bed. Rule 1: turn off the lights when you leave a room. Rule 2: wash your cup and put it back in the cupboard. Rule 3: never touch the red button in the workshop. Last time, the sofa flew through the window! Rule 4: feed Rocko twice a day. He loves lettuce, but he hates onions. Rule 5: knock before you enter a bedroom. Rule 6: if the floor is sticky, don't walk on it. It is probably Baron Goo. Rule 7: if you see a black puddle, say hello. It is probably Inky. Sleep well! Captain Courage",
       vocab: [["cupboard", "placard"], ["button", "bouton"], ["feed", "nourrir"], ["knock", "frapper à la porte"], ["sticky", "collant"]],
       questions: [
         { q: "What must you never touch?", options: ["The red button", "The sofa", "The cupboard"], answer: 0 },
         { q: "What happened to the sofa last time?", options: ["It turned green", "It flew through the window", "It fell into the pool"], answer: 1 },
-        { q: "What does Pebble hate?", options: ["Lettuce", "Baths", "Onions"], answer: 2 },
+        { q: "What does Rocko hate?", options: ["Lettuce", "Baths", "Onions"], answer: 2 },
         { q: "What must you do before you enter a bedroom?", options: ["Knock", "Sing", "Take off your shoes"], answer: 0 }
       ]
     },
@@ -271,7 +271,7 @@ export const DAYS = [
     expressions: [["Practice makes perfect.", "C'est en forgeant qu'on devient forgeron."], ["It's my turn!", "C'est mon tour !"], ["That's not fair!", "Ce n'est pas juste !"], ["Once in a while.", "De temps en temps."], ["Keep up the good work!", "Continue comme ça !"]],
     listening: {
       title: "A day with Rocko",
-      text: "Most people think that heroes fight all day. Rocko doesn't! He wakes up at five and waters the flowers in the city park. Then he bakes bread for the crew. At nine, he teaches gardening to children at the community centre. He usually has lunch alone, because he likes silence. In the afternoon, he visits his neighbour, Mrs Baker. She is ninety-two and she always beats him at cards. He sometimes catches a thief on his way home. When he feels angry, he breathes slowly and counts to ten. In the evening, he plays the cello and Pebble listens. He goes to bed at nine o'clock and he never watches television.",
+      text: "Most people think that heroes fight all day. Rocko doesn't! He wakes up at five and waters the flowers in the city park. Then he bakes bread for the crew. At nine, he teaches gardening to children at the community centre. He usually has lunch alone, because he likes silence. In the afternoon, he visits his neighbour, Mrs Baker. She is ninety-two and she always beats him at cards. He sometimes catches a thief on his way home. When he feels angry, he breathes slowly and counts to ten. In the evening, he plays the cello and Thoto listens. He goes to bed at nine o'clock and he never watches television.",
       questions: [
         { q: "What does Rocko do at five?", options: ["He waters the flowers", "He catches thieves", "He goes to bed"], answer: 0 },
         { q: "What does he teach?", options: ["Music", "Gardening", "Boxing"], answer: 1 },
@@ -380,10 +380,10 @@ export const DAYS = [
     },
     reading: {
       title: "A letter from the future",
-      text: "Dear rookie, I'm writing to you from the year 2050. I'm you, but older! Don't worry, everything will be fine. You will travel to nine countries, and English will help you in all of them. You will lose your phone in a volcano, so buy a cheap one. {F7} will become a pilot and {F8} will open a restaurant on the moon. Pebble is a hundred and twelve years old now and she is still faster than you think. One last piece of advice: be curious, make mistakes and keep talking. That's the real superpower. Your friend, You",
+      text: "Dear rookie, I'm writing to you from the year 2050. I'm you, but older! Don't worry, everything will be fine. You will travel to nine countries, and English will help you in all of them. You will lose your phone in a volcano, so buy a cheap one. {F7} will become a pilot and {F8} will open a restaurant on the moon. Rocko is a hundred and twelve years old now and he is still faster than you think. One last piece of advice: be curious, make mistakes and keep talking. That's the real superpower. Your friend, You",
       vocab: [["worry", "s'inquiéter"], ["countries", "pays"], ["volcano", "volcan"], ["advice", "conseil"], ["mistakes", "erreurs"]],
       questions: [
-        { q: "Who wrote the letter?", options: ["Pebble", "The rookie, in the future", "Professor Muddle"], answer: 1 },
+        { q: "Who wrote the letter?", options: ["Rocko", "The rookie, in the future", "Professor Muddle"], answer: 1 },
         { q: "How many countries will the rookie visit?", options: ["Nine", "Five", "Twenty"], answer: 0 },
         { q: "Where will the phone be lost?", options: ["On the moon", "In a taxi", "In a volcano"], answer: 2 },
         { q: "What will {F7} become?", options: ["A cook", "A pilot", "A singer"], answer: 1 }
@@ -438,7 +438,7 @@ export function crewText(t) {
   return t;
 }
 // Noms non notés à l'oral : la reconnaissance vocale les écrit souvent autrement.
-export const spokenNames = () => [...NAMES, "Pebble", "Lumen", ...CREW.map(h => crewName(h.id)).flatMap(n => n.split(/\s+/))].filter(n => !/^(captain|courage|man)$/i.test(n));
+export const spokenNames = () => [...NAMES, "Lumen", ...CREW.map(h => crewName(h.id)).flatMap(n => n.split(/\s+/))].filter(n => !/^(captain|courage|man)$/i.test(n));
 export let NAMES = [];
 // Remplace {F1}..{F9} par les prénoms des amis (à rappeler si la liste change).
 export function personalize(friends) {

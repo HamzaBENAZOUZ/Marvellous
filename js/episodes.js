@@ -5,10 +5,10 @@ export const EPISODES = {
   1: { title: "The Rookie Arrives", bg: "harbour",
     about: "Your first day at the lighthouse. Somebody is stealing the noise of the city!",
     aboutFr: "Ton premier jour au phare. Quelqu'un vole le bruit de la ville !",
-    words: ["a lighthouse = un phare", "to steal = voler (dérober)", "a rookie = un débutant, une recrue", "loud = fort (bruit)", "a tortoise = une tortue (terrestre)", "to follow = suivre"],
+    words: ["a lighthouse = un phare", "to steal = voler (dérober)", "a rookie = un débutant, une recrue", "loud = fort (bruit)", "to hurt = faire mal", "to follow = suivre"],
     shots: [
       { bg: "harbour", cast: [], t: "Port Lumen. A small city by the sea." },
-      { bg: "harbour", cast: [["me", "l"], ["pebble", "r"]], t: "A new rookie arrives at the lighthouse with a very big suitcase." },
+      { bg: "harbour", cast: [["me", "c"]], t: "A new rookie arrives at the lighthouse with a very big suitcase." },
       { bg: "lighthouse", cast: [["courage", "l"], ["me", "r"]], who: "courage", t: "Hello, rookie! I'm Captain Courage. Nice to meet you!" },
       { bg: "lighthouse", cast: [["courage", "l"], ["me", "r"]], who: "me", t: "Nice to meet you too! Where is the rest of the team?" },
       { bg: "lighthouse", cast: [["iroy", "l"], ["inky", "c"], ["thoto", "r"]], who: "thoto", t: "WE ARE HERE! Sorry. I'm always too loud." },
@@ -18,13 +18,13 @@ export const EPISODES = {
       { bg: "street", cast: [["me", "l"], ["shush", "r"]], who: "me", t: "Hey, Mister Shush! Do you want some cheese and chocolate chips?" },
       { bg: "street", cast: [["me", "l"], ["shush", "r"]], who: "shush", t: "Did you say CHEESE? Oh no! That sound hurts my ears!" },
       { bg: "street", cast: [["thoto", "l"], ["me", "c"], ["courage", "r"]], who: "courage", t: "The bag is open and the noise is back. Great job, rookie!" },
-      { bg: "lighthouse", cast: [["pebble", "c"]], t: "And Pebble the tortoise? She slept all day. The end!" }
+      { bg: "lighthouse", cast: [["mystic", "c"]], t: "And Mystic Man? He slept all day. The end!" }
     ],
     questions: [
       { q: "What does the rookie bring?", options: ["A big suitcase", "A guitar", "A pizza"], answer: 0 },
       { q: "Who is always too loud?", options: ["Hawk", "Thoto", "Rocko"], answer: 1 },
       { q: "Where does Mister Shush put the noise?", options: ["In a bottle", "In a little bag", "Under his hat"], answer: 1 },
-      { q: "What did Pebble do all day?", options: ["She slept", "She ran", "She cooked"], answer: 0 }
+      { q: "What did Mystic Man do all day?", options: ["He slept", "He ran", "He cooked"], answer: 0 }
     ], tell: "Imagine your first day in the crew. Who do you want to talk to first? Why?" },
   2: { title: "The Flying Bicycle", bg: "street",
     about: "Hawk is following Madame Gong through the city. But his bicycle is making a terrible noise!",
@@ -43,7 +43,7 @@ export const EPISODES = {
       { bg: "harbour", cast: [["hawk", "l"], ["iroy", "c"], ["me", "r"]], who: "iroy", t: "So the broken wheel saved the city? I'm never repairing it!" }
     ],
     questions: [
-      { q: "Who is Hawk looking for?", options: ["Madame Gong", "IRoy", "Pebble"], answer: 0 },
+      { q: "Who is Hawk looking for?", options: ["Madame Gong", "IRoy", "Rocko"], answer: 0 },
       { q: "What is making a strange noise?", options: ["The radio", "The gong", "The wheel"], answer: 2 },
       { q: "Where is the rookie waiting?", options: ["At the clock tower", "In the harbour", "At the lighthouse"], answer: 0 },
       { q: "What does Madame Gong give?", options: ["Her shoes", "The gong", "Some money"], answer: 1 }
@@ -106,14 +106,14 @@ export const EPISODES = {
       { bg: "station", cast: [["inky", "c"]], t: "Inky turns into ink. She slides under the ticket office door and reads the timetable." },
       { bg: "station", cast: [["inky", "l"], ["me", "r"]], who: "inky", t: "It's platform three. Run!" },
       { bg: "station", cast: [["mischief", "l"], ["delay", "r"]], t: "Mischief Man bounces over the bags. He copies the voice of the station: 'Lady Delay to the ticket office, please!' And she goes!" },
-      { bg: "station", cast: [["pebble", "l"], ["me", "r"]], t: "Pebble arrives first. Yes, Pebble! She sits down in front of the train, and the driver waits." },
-      { bg: "station", cast: [["courage", "l"], ["pebble", "c"], ["me", "r"]], who: "courage", t: "Just in time! Better late than never. Thank you, Pebble!" }
+      { bg: "station", cast: [["rocko", "l"], ["me", "r"]], t: "Rocko arrives first. Yes, Rocko! He sits down in front of the train, and the driver waits." },
+      { bg: "station", cast: [["courage", "l"], ["rocko", "c"], ["me", "r"]], who: "courage", t: "Just in time! Better late than never. Thank you, Rocko!" }
     ],
     questions: [
       { q: "When does the last train leave?", options: ["At 7:45", "At 8:15", "At 6:00"], answer: 0 },
       { q: "How does Hawk know the time?", options: ["He has got a watch", "He looks at the sun", "He asks the driver"], answer: 1 },
       { q: "Which platform is it?", options: ["Platform seven", "Platform eight", "Platform three"], answer: 2 },
-      { q: "Who stops the train?", options: ["Pebble", "Thoto", "Lady Delay"], answer: 0 }
+      { q: "Who stops the train?", options: ["Rocko", "Thoto", "Lady Delay"], answer: 0 }
     ], tell: "What time do you get up, have lunch and go to bed? Say the three times in English." },
   6: { title: "Inky's Night Shift", bg: "museum",
     about: "Inky works at the museum at night. She loves the silence. Tonight, there are two thieves!",
@@ -174,7 +174,7 @@ export const EPISODES = {
       { bg: "harbour", cast: [["mystic", "l"], ["mischief", "r"]], t: "Mystic Man writes the word FIREWORKS in the sky. BOOM! Mischief Man bounces with every bang." },
       { bg: "harbour", cast: [["me", "c"]], who: "me", t: "Good evening, everyone! A week ago, I was shy. Now I can speak, and I will never stop!" },
       { bg: "harbour", cast: [["hawk", "l"], ["rocko", "c"], ["thoto", "r"]], who: "thoto", t: "THREE CHEERS FOR THE ROOKIE! HIP HIP HOORAY!" },
-      { bg: "harbour", cast: [["courage", "l"], ["me", "c"], ["pebble", "r"]], who: "courage", t: "You aren't a rookie any more. Tomorrow, a new adventure will begin." }
+      { bg: "harbour", cast: [["courage", "l"], ["me", "c"], ["hawk", "r"]], who: "courage", t: "You aren't a rookie any more. Tomorrow, a new adventure will begin." }
     ],
     questions: [
       { q: "What will the rookie do at the party?", options: ["Cook", "Make a speech", "Play the drums"], answer: 1 },

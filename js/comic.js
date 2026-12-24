@@ -9,7 +9,7 @@ export const COMIC = {
     questions: [
       { q: "What is happening in Port Lumen?", options: ["A parade", "A storm", "A wedding"], answer: 0 },
       { q: "What does the villain wear?", options: ["A red cape", "A long grey scarf", "A gold crown"], answer: 1 },
-      { q: "Who can't make a sound?", options: ["Thoto", "Hawk", "Pebble"], answer: 0 },
+      { q: "Who can't make a sound?", options: ["Thoto", "Hawk", "Rocko"], answer: 0 },
       { q: "What does the captain give you?", options: ["A trumpet", "A cake", "A badge"], answer: 2 }
     ],
     gaps: ["parade", "nervous", "chair", "tongue", "trumpets", "badge"]
@@ -46,7 +46,7 @@ export const COMIC = {
       { q: "What is wrong with Hawk?", options: ["He has got a cough", "He has got a broken leg", "He has got a toothache"], answer: 0 },
       { q: "Why do you go to the hospital?", options: ["To visit a friend", "To get medicine", "To see a baby"], answer: 1 },
       { q: "What does the villain cut?", options: ["The curtains", "Your hair", "The end of the words"], answer: 2 },
-      { q: "Who catches the tailor?", options: ["The doctors", "The police", "Pebble"], answer: 0 }
+      { q: "Who catches the tailor?", options: ["The doctors", "The police", "Hawk"], answer: 0 }
     ],
     gaps: ["cough", "face", "medicine", "door", "scissors", "doctors"]
   },

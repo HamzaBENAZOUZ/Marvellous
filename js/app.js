@@ -12,7 +12,7 @@ import * as FX from "./fx.js";
 
 const $app = document.getElementById("app");
 // Version de l'app web : à changer en même temps que version.json à chaque mise en ligne.
-const WEB_VERSION = "2026.12.24-2";
+const WEB_VERSION = "2026.12.24-3";
 const APK_RELEASE_API = "https://api.github.com/repos/HamzaBENAZOUZ/Marvellous/releases/tags/native-latest";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dayOf = n => DAYS[n - 1];
@@ -103,7 +103,7 @@ function castMember(id) {
 // Portraits des personnages cités dans un texte (3 au plus, par ordre d'apparition), à placer à côté d'un exercice.
 let faceNames = null;
 function facesIn(text, max = 3) {
-  faceNames ??= ["me", ...CREW.map(h => h.id), "pebble", ...DAYS.map(d => d.boss.art)].map(id => [id, castMember(id).name]).filter(([, n]) => n);
+  faceNames ??= ["me", ...CREW.map(h => h.id), ...DAYS.map(d => d.boss.art)].map(id => [id, castMember(id).name]).filter(([, n]) => n);
   // Noms longs d'abord, sans compter deux fois un nom contenu dans un autre.
   let rest = " " + text + " "; const found = [];
   for (const [id, name] of [...faceNames].sort((a, b) => b[1].length - a[1].length)) {
@@ -407,7 +407,7 @@ function fillItems(d) {
 }
 // Dictée : 4 phrases courtes de l'histoire (sans prénom ni réplique).
 function dictItems(d) {
-  const crew = new RegExp(CREW.map(h => h.name).join("|") + "|Pebble");
+  const crew = new RegExp(CREW.map(h => h.name).join("|"));
   const sents = sentencesOf(COMIC[d.day].text).filter(s => !crew.test(s)).filter(s => !/[{}'"]/.test(s.replace(/\b\w+'\w+\b/g, "")) && !/[{}]/.test(s)).filter(s => { const n = s.split(/\s+/).length; return n >= 4 && n <= 9; });
   if (sents.length <= 4) return sents;
   return [0, 1, 2, 3].map(i => sents[Math.floor(i * (sents.length - 1) / 3)]);
