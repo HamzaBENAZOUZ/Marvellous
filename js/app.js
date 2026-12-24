@@ -12,7 +12,7 @@ import * as FX from "./fx.js";
 
 const $app = document.getElementById("app");
 // Version de l'app web : à changer en même temps que version.json à chaque mise en ligne.
-const WEB_VERSION = "2026.12.24-1";
+const WEB_VERSION = "2026.12.24-2";
 const APK_RELEASE_API = "https://api.github.com/repos/HamzaBENAZOUZ/Marvellous/releases/tags/native-latest";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dayOf = n => DAYS[n - 1];
@@ -100,6 +100,21 @@ function castMember(id) {
   if (b >= 0) return { name: bossName(DAYS[b]), html: avatar("boss" + (b + 1)) };
   return { name: id[0].toUpperCase() + id.slice(1), html: character(id) };
 }
+// Portraits des personnages cités dans un texte (3 au plus, par ordre d'apparition), à placer à côté d'un exercice.
+let faceNames = null;
+function facesIn(text, max = 3) {
+  faceNames ??= ["me", ...CREW.map(h => h.id), "pebble", ...DAYS.map(d => d.boss.art)].map(id => [id, castMember(id).name]).filter(([, n]) => n);
+  // Noms longs d'abord, sans compter deux fois un nom contenu dans un autre.
+  let rest = " " + text + " "; const found = [];
+  for (const [id, name] of [...faceNames].sort((a, b) => b[1].length - a[1].length)) {
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "gu");
+    const at = rest.search(re); if (at < 0) continue;
+    found.push([at, id]); rest = rest.replace(re, m => " ".repeat(m.length));
+  }
+  return found.sort((a, b) => a[0] - b[0]).slice(0, max).map(([, id]) => id);
+}
+const face = id => `<span class="face" title="${esc(castMember(id).name)}">${castMember(id).html}</span>`;
+function faces(text, max) { const f = facesIn(text, max); return f.length ? `<span class="faces">${f.map(face).join("")}</span>` : ""; }
 // Texte d'histoire avec le nom du joueur, du vilain du jour, de l'équipe et des amis.
 function storyText(t, d) {
   t = crewText(t);
@@ -339,8 +354,8 @@ function quiz(qs, day, activity, readAloud = false, text = "") {
     const src = q.src || sourceSentence(text, q.q, q.options[q.answer]);
     return `<div class="card quiz" data-day="${day}" data-act="${activity}" data-i="${i}" data-ans="${q.answer}"
       data-h1="${esc(h[1])}" data-h1fr="${esc(h[2])}" data-src="${esc(src)}"${q.src ? ` data-listen-only="1"` : ""}>
-      <div class="q"><span class="q-emo">${qEmoji(q.q)}</span> <span class="q-txt">${i + 1}. ${esc(q.q)}</span> ${readAloud ? `<button class="mini qsay">🔊</button>` : ""} <span class="stars">${b != null ? starStr(S.stars(b)) : ""}</span></div>
-      <div class="opts">${q.options.map((o, j) => `<button class="opt" data-j="${j}">${emojiFor(o) ? `<span class="o-emo">${emojiFor(o)}</span> ` : ""}<span class="o-txt">${esc(o)}</span></button>`).join("")}</div>
+      <div class="q">${faces(q.q, 2) || `<span class="q-emo">${qEmoji(q.q)}</span>`} <span class="q-txt">${i + 1}. ${esc(q.q)}</span> ${readAloud ? `<button class="mini qsay">🔊</button>` : ""} <span class="stars">${b != null ? starStr(S.stars(b)) : ""}</span></div>
+      <div class="opts">${q.options.map((o, j) => `<button class="opt" data-j="${j}">${faces(o, 1) || (emojiFor(o) ? `<span class="o-emo">${emojiFor(o)}</span> ` : "")}<span class="o-txt">${esc(o)}</span></button>`).join("")}</div>
       <div class="qhint"></div>
     </div>`;
   }).join("");
@@ -364,9 +379,9 @@ function comicOf(d) {
   return { ...a, title: sub(a.title), text: sub(a.text), questions: a.questions.map(q => ({ ...q, q: sub(q.q), options: q.options.map(sub) })) };
 }
 // Lecture à voix haute : le journal du jour. L'élément enregistré est le numéro de phrase (les noms peuvent changer).
-const aloudLines = d => ALOUD[d.day].lines.map((t, i) => ({ id: "s" + i, text: storyText(t, d) }));
+const aloudLines = d => ALOUD[d.day].lines.map((t, i) => ({ id: "s" + i, text: storyText(t, d), pic: faces(storyText(t, d)) }));
 // Doublage : l'enfant dit toutes les répliques des personnages, l'app lit le narrateur.
-const roleLines = d => episodeOf(d.day).shots.map((s, i) => ({ id: "l" + i, text: storyText(s.t, d), who: s.who ? castMember(s.who).name : "", auto: !s.who }));
+const roleLines = d => episodeOf(d.day).shots.map((s, i) => ({ id: "l" + i, text: storyText(s.t, d), who: s.who ? castMember(s.who).name : "", pic: s.who ? `<span class="faces">${face(s.who)}</span>` : "", auto: !s.who }));
 // Trous dans l'histoire : la phrase où le mot apparaît, avec 3 choix (le bon + 2 autres mots de la liste).
 function storyGaps(d) {
   const a = comicOf(d), sents = sentencesOf(a.text);
@@ -416,7 +431,7 @@ function storyCard(a) {
     <div class="row"><button class="btn as-play">▶ READ TO ME</button> <button class="btn as-slow">🐢 SLOW</button> <button class="btn as-stop">⏹</button></div>
     <p class="hint">Follow the text with your eyes 👀. Tap a sentence to hear it again. 🎙️ = read it aloud yourself.</p>
     <div class="fr help">L'histoire se lit toute seule à l'ouverture : suis le texte des yeux (la phrase lue s'allume). Ensuite, relis chaque phrase à voix haute avec 🎙️.</div>
-    ${sentencesOf(a.text).map(s => `<div class="sent"><span class="stxt">${esc(s)}</span>
+    ${sentencesOf(a.text).map(s => `<div class="sent">${faces(s)}<span class="stxt">${esc(s)}</span>
       <button class="mini ssay">🔊</button>${(S.canRecognize || PH.enabled()) ? `<button class="mini sread" data-s="${esc(s)}">🎙️</button>` : ""}<span class="sres"></span></div>`).join("")}</div>`;
 }
 // Lecture automatique phrase par phrase, avec la phrase en cours surlignée.
@@ -1036,6 +1051,7 @@ function actShell(d, p, body) {
   const next = PLAN[idx + 1];
   return `<div class="screen stage-bg st${d.day}">
     ${hud(d)}
+    <div class="act-cast"><span class="face">${avatar("fighter")}</span><span class="face">${avatar("hero" + d.day)}</span><b>${esc(crewName(CREW[d.day - 1].id))} is with you!</b><span class="face foe">${avatar("boss" + d.day)}</span></div>
     <div class="act-head"><a href="#/day/${d.day}" class="back">◀</a><h2>${p.icon} ${esc(p.en)}</h2>${timerHtml(p.min)}${helpBtn()}</div>
     <div class="act-body">${body}</div>
     <div class="foot">${next ? `<a class="btn next" href="#/day/${d.day}/${next.id}">NEXT: ${esc(next.en)} ▶</a>` : `<a class="btn next" href="#/">ALL ADVENTURES ▶</a>`}</div>
@@ -1043,7 +1059,7 @@ function actShell(d, p, body) {
 }
 
 function actScreen(n, id) {
-  const d = dayOf(n); current = d;
+  const d = dayOf(n); current = d; faceNames = null; // les noms ont pu changer
   const p = PLAN.find(x => x.id === id);
   if (!p) return dayScreen(n);
   let body = "";
@@ -1090,7 +1106,7 @@ function actScreen(n, id) {
     const sents = R.text.match(/[^.!?]+[.!?]+['"]?/g) || [R.text];
     body = `<div class="card reading"><h3>📖 ${esc(R.title)}</h3>
         <p class="hint">Read it alone first. Tap a sentence to hear it. 🎙️ = read it aloud.</p>
-        ${sents.map(s => s.trim()).map(s => `<div class="sent"><span class="stxt">${esc(s)}</span>
+        ${sents.map(s => s.trim()).map(s => `<div class="sent">${faces(s)}<span class="stxt">${esc(s)}</span>
           <button class="mini ssay">🔊</button>${(S.canRecognize || PH.enabled()) ? `<button class="mini sread" data-s="${esc(s)}">🎙️</button>` : ""}<span class="sres"></span></div>`).join("")}</div>
       <div class="card vocab"><h3>WORD BANK</h3>${R.vocab.map(([en, fr]) => `<span class="chip" title="${esc(fr)}"><b>${esc(en)}</b> <span class="fr help">= ${esc(fr)}</span></span>`).join(" ")}</div>
       <div class="qs">${quiz(R.questions, n, "read", false, R.text)}</div>
