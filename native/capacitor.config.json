@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.hamzabenazouz.englishheroes.app",
+  "appName": "English Heroes",
+  "webDir": "www",
+  "loggingBehavior": "production",
+  "android": { "backgroundColor": "#12486B" }
+}

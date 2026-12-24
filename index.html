@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>English Heroes · The Comet Crew</title>
+  <meta name="theme-color" content="#12486b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app"><p style="padding:2em">Loading…</p></div>
+  <script>
+    // Affiche toute erreur de démarrage à l'écran au lieu de rester bloqué sur « Loading… ».
+    function ehShowErr(m) { var a = document.getElementById("app"); if (a && /Loading/.test(a.textContent)) { a.innerHTML = '<p style="padding:1em;color:#b3123c;font-family:monospace;white-space:pre-wrap">Erreur au démarrage :\n' + String(m).replace(/</g, "&lt;") + '</p>'; console.error("EH", m); } }
+    window.addEventListener("error", function (e) { ehShowErr((e.message || e.type) + " @ " + (e.filename || (e.target && (e.target.src || e.target.href)) || "") + ":" + (e.lineno || "")); }, true);
+    window.addEventListener("unhandledrejection", function (e) { ehShowErr(e.reason && (e.reason.stack || e.reason.message) || e.reason); });
+    setTimeout(function () { ehShowErr("délai dépassé (8 s) : l'app ne s'est pas lancée"); }, 8000);
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
