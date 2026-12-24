@@ -1,6 +1,6 @@
 // Emojis automatiques pour les questions et les réponses : aident l'enfant à comprendre sans traduire.
 const MAP = [
-  [/\blighthouse/i, "🗼"], [/\btortoise/i, "🐢"], [/\bparrot/i, "🦜"], [/\bhamster/i, "🐹"], [/\bcastle/i, "🏰"], [/\bsubmarine/i, "🚢"], [/\brepair/i, "🔧"], [/\bcherr/i, "🍒"], [/\bcrisps/i, "🥔"], [/\bchocolate/i, "🍫"],
+  [/\blighthouse/i, "🗼"], [/\bparrot/i, "🦜"], [/\bhamster/i, "🐹"], [/\bcastle/i, "🏰"], [/\bsubmarine/i, "🚢"], [/\brepair/i, "🔧"], [/\bcherr/i, "🍒"], [/\bcrisps/i, "🥔"], [/\bchocolate/i, "🍫"],
   [/\bthroat|cough/i, "🤒"], [/\bbell\b/i, "🔔"], [/\btelevision/i, "📺"], [/\bbridge/i, "🌉"], [/\bbeach/i, "🏖️"], [/\bmarket/i, "🧺"], [/\bseasick/i, "🤢"], [/\bproud/i, "😌"], [/\bbored/i, "🥱"], [/\btower/i, "🕰️"], [/\bgong/i, "🪘"], [/\bdrum/i, "🥁"],
   [/\bwindow/i, "🪟"], [/\bforest/i, "🌲"], [/\bmushroom/i, "🍄"], [/\bice cream/i, "🍦"], [/\bbatter/i, "🔋"], [/\bladder/i, "🪜"], [/\bslide\b/i, "🛝"], [/\bsafe\b/i, "🔐"], [/\bglass$/i, "🥛"], [/\bbutton/i, "🔴"], [/\bsofa/i, "🛋️"], [/\blettuce/i, "🥬"], [/\bonion/i, "🧅"], [/\bbath/i, "🛁"], [/\bknock/i, "🚪"],
   [/\bhelmet/i, "⛑️"], [/\bboots?\b|\bshoes/i, "🥾"], [/\bice\b/i, "🧊"], [/\bcream\b/i, "🧴"], [/\btoes/i, "🦶"], [/\belbow/i, "💪"], [/\bsweets/i, "🍬"], [/\btrain/i, "🚆"], [/\btaxi/i, "🚕"], [/\btram/i, "🚊"], [/\bclocks?\b/i, "🕰️"], [/\bfeather/i, "🪶"], [/\bkey\b/i, "🔑"], [/\bplatform/i, "🚉"],

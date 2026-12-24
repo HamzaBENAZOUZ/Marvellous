@@ -58,8 +58,6 @@ const CHARS = {
     + eyes(98, 17) + p("M70 86 Q82 78 90 86 M110 86 Q118 78 130 86") + `<g class="mouth" style="transform-origin:100px 132px">${p("M90 131 Q100 139 110 131 Z", "#7a1f3d")}</g>`
     + p("M34 78 Q100 54 166 78 Q150 88 100 80 Q50 88 34 78 Z", "#2e6f5e") + p("M62 70 Q66 34 92 40 Q104 30 114 40 Q138 36 138 70 Q100 58 62 70 Z", "#2e6f5e") + p("M126 60 Q140 30 164 26 Q160 52 130 64 Z", "#ffd23f")
     + p("M150 206 L178 134", "none", 'style="stroke-width:12"') + `<path d="M150 206 L178 134" stroke="#ffe3a8" stroke-width="5" stroke-linecap="round"/><g class="glow" fill="#ffd23f"><path d="M182 104 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>`,
-  pebble: () => p("M22 206 Q24 128 104 124 Q170 130 172 206 Z", "#3c9d6b") + p("M60 146 L82 170 L70 206 M82 170 L118 170 L132 206 M118 170 L138 144 M100 125 L100 170") + p("M20 206 H176 Q178 222 160 222 H36 Q18 220 20 206 Z", "#f5e2b0")
-    + p("M140 190 Q132 132 158 122 Q192 118 190 148 Q188 164 172 168 L170 200 Z", "#a8d977") + `<circle cx="168" cy="138" r="5" fill="${INK}"/>` + `<g class="mouth" style="transform-origin:180px 152px">${p("M174 153 Q182 156 188 150")}</g>` + p("M144 124 Q160 98 186 120 Q166 116 144 124 Z", "#ff6b4a") + c(56, 230, 9, "#d7263d") + c(142, 230, 9, "#d7263d"),
   nurse: () => body("#8fd3e8", 54) + p("M84 160 L100 182 L116 160") + neck("#a86f4b") + p("M54 116 Q44 50 100 46 Q156 50 146 116 Z", "#2c1c14") + head("#a86f4b", 38, 42, 98) + p("M62 88 Q80 62 100 78 Q122 62 138 88 Q134 52 100 52 Q66 52 62 88 Z", "#2c1c14") + eyes(98, 17) + cheeks() + smile(116) + p("M68 58 Q100 40 132 58 L128 36 Q100 26 72 36 Z", "#fff") + flat("M96 36 h8 v5 h5 v7 h-5 v5 h-8 v-5 h-5 v-7 h5z", "#d7263d"),
   // ---------- Le joueur ----------
   rookie: () => body("#1f5f8b", 52) + p("M70 160 Q100 184 130 160 L136 174 Q100 202 64 174 Z", "#ff6b4a") + p("M100 196 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z", "#ffd23f") + neck("#e2a57c") + ear("#e2a57c") + head("#e2a57c") + p("M56 96 Q50 44 96 42 Q92 34 104 30 Q104 38 112 42 Q152 50 144 96 Q134 80 126 68 Q104 84 80 70 Q66 78 56 96 Z", "#3a2418") + eyes(98) + brows(86, 19, -1) + cheeks() + smile(114),
@@ -80,7 +78,7 @@ const CHARS = {
     + `<path d="M80 98 q4 -5 7 1 q1 9 -8 9 q-11 -2 -9 -12 q4 -11 14 -8" fill="none" stroke="#6b2fa0" stroke-width="3.5"/><path d="M121 98 q4 -5 7 1 q1 9 -8 9 q-11 -2 -9 -12 q4 -11 14 -8" fill="none" stroke="#6b2fa0" stroke-width="3.5"/>` + brows(74, 21, 4) + grin(122) + p("M160 242 L160 190 M150 196 Q148 172 160 170 Q172 172 170 196 Z", "#ffd23f")
 };
 export const has = id => !!CHARS[id];
-export const HERO_ART = ["rookie", "rookie2", "courage", "hawk", "iroy", "rocko", "mischief", "inky", "thoto", "mystic", "pebble"];
+export const HERO_ART = ["rookie", "rookie2", "courage", "hawk", "iroy", "rocko", "mischief", "inky", "thoto", "mystic"];
 export function character(id, cls = "") {
   return `<svg class="chr ${cls}" viewBox="0 0 200 240" role="img" aria-label="${id}">${(CHARS[id] || CHARS.rookie)()}</svg>`;
 }
