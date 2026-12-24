@@ -1,5 +1,5 @@
 // Coach de lecture : l'enfant lit phrase après phrase, sans toucher l'écran entre deux phrases.
-// lines : [{ text, id, who?, pitch?, auto? }] ; auto = réplique dite par l'app (jeu de rôle).
+// lines : [{ text, id, who?, pic?, pitch?, auto? }] ; auto = réplique dite par l'app (jeu de rôle).
 // Bienveillant : 3 essais au plus, on garde le meilleur, et on avance toujours.
 import { speak, stopSpeaking, stars } from "./speech.js";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -13,7 +13,7 @@ export function coachBlock(lines, best, title, intro) {
     <div class="toon-bar"><i></i></div>
     <div class="row vctl"><button class="btn big co-start">▶ START</button><button class="btn co-hear">🔊 HEAR IT</button><button class="btn co-skip">NEXT ⏭</button>
       <button class="btn co-model">LISTEN FIRST: ON</button></div>
-    <div class="co-list">${lines.map((l, i) => { const b = l.auto ? null : best(l.id); return `<div class="sent co-line ${l.auto ? "auto" : ""}" data-i="${i}"><span class="stxt">${l.who ? `<b>${esc(l.who)}:</b> ` : ""}${esc(l.text)}</span><span class="sres">${b != null ? starStr(stars(b)) : ""}</span></div>`; }).join("")}</div></div>`;
+    <div class="co-list">${lines.map((l, i) => { const b = l.auto ? null : best(l.id); return `<div class="sent co-line ${l.auto ? "auto" : ""}" data-i="${i}">${l.pic || ""}<span class="stxt">${l.who ? `<b>${esc(l.who)}:</b> ` : ""}${esc(l.text)}</span><span class="sres">${b != null ? starStr(stars(b)) : ""}</span></div>`; }).join("")}</div></div>`;
 }
 
 export function bindCoach(card, getLines, { check, best, record, reward, canHear, finish }) {
@@ -24,7 +24,7 @@ export function bindCoach(card, getLines, { check, best, record, reward, canHear
   const label = t => { start.textContent = t; };
   function paint(k) {
     i = k; const l = lines()[k];
-    who.textContent = l.who || ""; txt.innerHTML = l.text.split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(" "); out.textContent = "";
+    who.innerHTML = (l.pic || "") + esc(l.who || ""); txt.innerHTML = l.text.split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(" "); out.textContent = "";
     card.querySelectorAll(".co-line").forEach((e, x) => { e.classList.toggle("now", x === k); if (x === k) { const b = e.parentElement; b.scrollTop = e.offsetTop - b.offsetTop - b.clientHeight / 2; } });
     q(".toon-bar i").style.width = 100 * (k + 1) / lines().length + "%";
   }
