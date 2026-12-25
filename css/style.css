@@ -228,7 +228,7 @@ details.words { text-align: left; margin-top: 8px; } details.words summary { cur
 .art-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; margin-bottom: 10px; }
 .n-art { padding: 4px 4px 0; border: 2px solid #b9c5d4; border-radius: 8px; background: var(--tint); overflow: hidden; } .n-art.sel { border: var(--line); background: var(--sun); }
 .login { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 5vh; }
-.login-card { width: 100%; max-width: 440px; } .login-card h2 { font: 400 34px/1 var(--title); text-align: center; margin: 4px 0 12px; }
+.login-card { width: 100%; max-width: 440px; } .login-card h1 { font: 700 1.5rem/1.2 var(--font); margin: 0 0 8px; } .login-card summary { cursor: pointer; }
 .login-card form { display: flex; flex-direction: column; gap: 4px; } .login-card .btn.big { width: 100%; } .login-card .warn { min-height: 1.2em; margin: 0; }
 
 /* ---------- Effets ---------- */
