@@ -1,5 +1,5 @@
 // Service worker : l'app s'ouvre même sans connexion (la vérification de prononciation, elle, a besoin d'Internet).
-const CACHE = "eh-v4";
+const CACHE = "eh-v5";
 const ASSETS = ["./", "index.html", "css/style.css", "js/app.js", "js/content.js", "js/speech.js", "js/db.js", "js/fx.js", "js/phoneme.js", "js/phonedict.js", "js/emoji.js", "js/comic.js", "js/episodes.js", "js/cartoon.js", "js/art.js", "js/aloud.js", "js/coach.js", "fonts/bangers.woff2", "fonts/atkinson-400.woff2", "fonts/atkinson-700.woff2", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 // On n'efface que nos caches (eh-…) : English Fighter partage la même origine github.io.
